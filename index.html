@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mocharolle</title>
+</head>
+<body style="margin:0">
+<!-- MOCHAROLLE — tempel seluruh isi file ini ke widget "HTML" Elementor (set section/container ke Full Width) -->
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Parastoo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+#mr{--br:#5A382E;--pk:#F8DCE7;--bk:#000000;--cr:#FDFDF5;--gr:#D9D9D9;font-family:'DM Sans',sans-serif;color:var(--br);background:var(--cr);overflow-x:hidden;position:relative;line-height:1.5}
+#mr *{box-sizing:border-box}
+#mr.pinkbg{background:var(--pk)}
+#mr h1,#mr h2,#mr h3,#mr .ti{font-family:'Parastoo',serif;color:var(--bk);font-weight:400;margin:0;line-height:1.15}
+#mr p{margin:0}
+#mr a,#mr button{font-family:inherit;color:inherit;text-decoration:none;cursor:pointer}
+#mr button:focus-visible,#mr a:focus-visible,#mr input:focus-visible,#mr textarea:focus-visible{outline:2px solid var(--br);outline-offset:2px}
+#mr .ic{width:1.3em;height:1.3em;flex:none}
+#mr .w{max-width:1200px;margin:0 auto;padding:0 24px}
+/* nav */
+#mr .nv{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px 24px 0;max-width:1200px;margin:0 auto}
+#mr .nb{display:flex;align-items:center;justify-content:space-between;flex:1;max-width:860px;background:var(--cr);border:1px solid var(--br);border-radius:24px;padding:8px 24px}
+#mr .nb button{background:none;border:0;border-radius:999px;padding:8px 22px;font-size:14px;transition:background .4s ease,transform .5s cubic-bezier(.34,1.56,.64,1)}
+#mr .nb button:hover{background:var(--pk);transform:scale(1.06)}
+#mr .nb button.on{background:var(--pk);box-shadow:inset 0 0 0 1px var(--br)}
+#mr .lg{padding:0!important;display:flex;align-items:center}#mr .lg img{height:34px;width:auto;min-width:72px;border-radius:6px}#mr .nb button.lg:hover{background:none;transform:scale(1.06)}
+#mr .bt{display:inline-flex;align-items:center;gap:10px;background:var(--pk);border:1px solid var(--br);border-radius:999px;padding:10px 22px;font-size:15px;transition:transform .5s cubic-bezier(.34,1.56,.64,1),box-shadow .4s ease,background .3s ease}
+#mr .bt:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 10px 22px rgba(90,56,46,.22)}
+#mr .bt:active{transform:scale(.95);box-shadow:0 2px 6px rgba(90,56,46,.2);transition-duration:.12s}
+#mr .bt.dk{background:var(--br);color:var(--cr)}
+/* page anim */
+#mr .pg>*{animation:up .9s cubic-bezier(.22,1,.36,1) backwards}#mr .pg>*:nth-child(2){animation-delay:.1s}#mr .pg>*:nth-child(3){animation-delay:.2s}#mr .pg>*:nth-child(4){animation-delay:.3s}
+#mr main{display:block;transition:opacity .22s ease,transform .22s ease}#mr main.out{opacity:0;transform:translateY(-8px)}#mr{transition:background-color .6s ease}
+@keyframes up{from{opacity:0;transform:translateY(28px) scale(.985)}}
+@keyframes pg{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+/* home */
+#mr .hero{display:grid;grid-template-columns:1fr minmax(180px,260px) 1fr;gap:24px;align-items:center;padding:32px 24px 100px;max-width:1200px;margin:0 auto;position:relative;z-index:2}
+#mr .hero h1{grid-column:1/-1;text-align:center;font-size:clamp(56px,11vw,128px);margin-top:8px}
+#mr .hero .l{font-size:15px;max-width:260px}
+#mr .hero .r{text-align:right;align-self:end;font-size:15px;justify-self:end;max-width:260px}
+#mr .hero img{width:100%;animation:fl 5s ease-in-out infinite;margin-top:0;margin-bottom:-60px;position:relative;z-index:2}
+#mr .sc{height:60px;margin-top:-62px;position:relative;z-index:1;background:radial-gradient(circle at 50% 100%,var(--pk) 0 44px,transparent 45px) 0 0/90px 60px repeat-x}
+#mr .pkb{background:var(--pk);padding:24px 0 72px}
+#mr .ft3{display:grid;grid-template-columns:repeat(3,1fr);background:var(--cr);border:1px solid var(--br);border-radius:80px;padding:36px 32px;gap:24px;text-align:center;margin-top:24px;box-shadow:0 14px 30px rgba(90,56,46,.15)}
+#mr .ft3 h3{font-size:22px;margin-bottom:10px}
+#mr .sec{font-size:clamp(32px,5vw,52px);text-align:center;margin:72px 0 32px}
+#mr .slw{position:relative}
+#mr .sl{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px 20px;scrollbar-width:none}
+#mr .sl::-webkit-scrollbar{display:none}
+#mr .cd{background:var(--cr);border:1px solid var(--br);border-radius:20px;padding:24px 20px;text-align:center;transition:transform .6s cubic-bezier(.34,1.56,.64,1),box-shadow .5s ease;cursor:pointer}
+#mr .cd:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 18px 30px rgba(90,56,46,.22)}
+#mr .cd:active{transform:scale(.97)}
+#mr .sl .cd{min-width:min(300px,80%);scroll-snap-align:start;flex:1}
+#mr .cd h3{font-size:26px}
+#mr .cd small{display:block;font-size:12px;margin:4px 0 8px}
+#mr .cd img{width:100%;max-height:140px;object-fit:contain;margin:14px 0;transition:transform .7s cubic-bezier(.34,1.56,.64,1)}
+#mr .cd:hover img{transform:scale(1.08) rotate(-3deg)}
+#mr .cd .pr{font-family:'Parastoo',serif;font-size:24px;color:var(--bk);margin-bottom:10px}
+#mr .ar{position:absolute;top:42%;width:42px;height:42px;border-radius:50%;border:1px solid var(--br);background:var(--cr);font-size:20px;z-index:3;transition:.2s}
+#mr .ar:hover{background:var(--br);color:var(--cr)}
+#mr .ar.a{left:-14px}#mr .ar.b{right:-14px}
+/* faq */
+#mr .fq{background:var(--pk);border-radius:28px;padding:40px 24px 56px;margin:32px 0 0}
+#mr .fi{max-width:900px;margin:0 auto 18px;background:#FFFFFF;color:var(--br);border:1px solid var(--br);border-radius:16px;overflow:hidden;transition:box-shadow .5s ease}#mr .fi.open{box-shadow:0 14px 28px rgba(90,56,46,.18)}
+#mr .fh{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;background:var(--br);border:0;color:var(--cr);font-weight:700;font-size:16px;padding:18px 24px;text-align:left}
+#mr .fh .ev{background:var(--cr);color:var(--br);border-radius:10px;padding:6px 10px;display:flex;transition:transform .6s cubic-bezier(.34,1.56,.64,1)}
+#mr .fh .ev .ic{width:30px;height:30px}
+#mr .fh .o{display:none}#mr .fi.open .fh .o{display:block}#mr .fi.open .fh .x{display:none}
+#mr .fi.open .ev{transform:rotate(-8deg) scale(1.08)}
+#mr .fa{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.22,1,.36,1)}
+#mr .fi.open .fa{grid-template-rows:1fr}
+#mr .fa div{overflow:hidden}#mr .fa p{padding:20px 24px;font-size:15px;color:var(--br)}
+/* menu page */
+#mr .tp{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;align-items:center;padding:40px 24px 56px;max-width:1200px;margin:0 auto}
+#mr .tp button{background:none;border:0;padding:0}
+#mr .tp img{width:100%;max-height:230px;object-fit:contain;transition:transform .7s cubic-bezier(.34,1.56,.64,1)}
+#mr .tp button:hover img{transform:scale(1.1) translateY(-6px)}
+#mr .tp .tl img{transform:rotate(-40deg) scale(1.05)}
+#mr .dt{display:grid;grid-template-columns:340px 1fr;gap:56px;align-items:start}
+#mr .dt .im{background:#fff;border:1px solid var(--br);border-radius:24px;box-shadow:0 6px 18px rgba(90,56,46,.2);aspect-ratio:1;display:grid;place-items:center;padding:20px}
+#mr .dt .im img{width:100%;max-height:100%;object-fit:contain;animation:fl 4s ease-in-out infinite}
+#mr .dt .hd{display:flex;gap:48px;align-items:flex-end;flex-wrap:wrap;margin-bottom:28px}
+#mr .dt h2{font-size:clamp(36px,5vw,56px)}
+#mr .dt .hd span{font-family:'Parastoo',serif;font-size:44px;color:var(--bk);border-bottom:1px solid var(--br);line-height:1.2}
+#mr .dt h4{margin:0 0 8px;font-weight:400;font-size:16px}
+#mr .dt p{margin-bottom:20px;max-width:70ch}
+#mr .ml{display:flex;align-items:center;gap:16px;margin:48px 0 28px}
+#mr .ml h3{font-size:28px;white-space:nowrap}#mr .ml i{flex:1;height:1px;background:var(--br)}
+#mr .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+#mr .bn{display:grid;grid-template-columns:1fr 1fr;background:var(--cr);margin-top:72px;align-items:stretch}
+#mr .bn>div{padding:48px 24px 48px max(24px,calc((100vw - 1200px)/2 + 24px));display:flex;flex-direction:column;gap:20px;align-items:flex-start;justify-content:center}
+#mr .bn h2{font-size:clamp(32px,4.5vw,52px)}
+#mr .bn img{width:100%;height:100%;min-height:260px;object-fit:cover;display:block}
+/* about */
+#mr .ab{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:40px 24px 48px;max-width:1200px;margin:0 auto}
+#mr .ab button{background:none;border:0;padding:0;transition:transform .6s cubic-bezier(.34,1.56,.64,1)}
+#mr .ab button:hover{transform:translateY(-10px) rotate(3deg)}
+#mr .ab img{width:100%;max-height:260px;object-fit:contain}
+#mr .tt{background:var(--pk);padding:56px 0 72px;background-image:linear-gradient(var(--br) 1px,transparent 1px),linear-gradient(90deg,var(--br) 1px,transparent 1px);background-size:144px 144px;background-blend-mode:normal}
+#mr .tt h2{text-align:center;font-size:clamp(34px,5.5vw,64px);margin-bottom:40px}
+#mr .tg{display:grid;grid-template-columns:1fr minmax(220px,300px) 1fr;gap:32px;align-items:center;max-width:1100px;margin:0 auto;padding:0 24px}
+#mr .tg>div{display:flex;flex-direction:column;gap:56px}
+#mr .tg>div:last-child{align-items:flex-start}
+#mr .bb{display:flex;gap:14px;align-items:center;background:var(--cr);border-radius:999px;padding:14px 26px 14px 16px;box-shadow:0 4px 12px rgba(90,56,46,.2);transition:transform .6s cubic-bezier(.34,1.56,.64,1);font-size:14px}
+#mr .bb:hover{transform:scale(1.06) rotate(-1.5deg)}
+#mr .bb .ic{width:38px;height:38px;color:#E8156B}
+#mr .bb b{display:block;font-weight:400}
+#mr .ph{background:var(--cr);border:8px solid #111;border-radius:40px;aspect-ratio:9/18;overflow:hidden;display:grid;place-items:center;font-size:13px;text-align:center}
+#mr .ph img{width:100%;height:100%;object-fit:cover}
+/* order & checkout */
+#mr .od{display:grid;grid-template-columns:1fr 280px;gap:28px;align-items:start;padding:40px 24px 72px;max-width:1200px;margin:0 auto}
+#mr .pn{background:var(--cr);border:1px solid var(--br);border-radius:24px;padding:28px;margin-bottom:24px}
+#mr .pn>h3{font-family:'DM Sans',sans-serif;font-size:16px;font-weight:400;color:var(--br);margin-bottom:16px}
+#mr .it{display:grid;grid-template-columns:100px 1fr auto;gap:20px;align-items:center;padding:16px 0}
+#mr .it img{width:100px;height:80px;object-fit:contain}
+#mr .it b{display:block;font-size:17px}
+#mr .it .p{font-weight:700;margin-top:4px}
+#mr .qt{display:flex;align-items:center;gap:10px}
+#mr .qt button{width:34px;height:34px;border-radius:50%;border:1px solid var(--br);background:var(--pk);display:grid;place-items:center;transition:transform .4s cubic-bezier(.34,1.56,.64,1),background .3s ease;padding:0}
+#mr .qt button:hover{background:var(--br);color:var(--cr);transform:scale(1.12)}
+#mr .qt button:active{transform:scale(.85)}
+#mr .qt .tr{background:none;border:0;width:auto}
+#mr .qt output{min-width:52px;text-align:center;border:1px solid var(--br);border-radius:8px;padding:2px 0;background:var(--cr);font-weight:700}
+#mr .bump{animation:bp .3s}
+@keyframes bp{40%{transform:scale(1.3)}70%{transform:scale(.94)}}
+#mr .md{display:flex;flex-direction:column;gap:20px}
+#mr .md button{display:flex;align-items:center;gap:20px;background:var(--cr);border:1px solid var(--br);border-radius:24px;padding:20px 28px;font-size:18px;transition:transform .5s cubic-bezier(.34,1.56,.64,1),box-shadow .4s ease,background .3s ease;width:100%;max-width:280px}
+#mr .md button .ic{width:58px;height:58px}
+#mr .md button:hover{transform:translateY(-4px) scale(1.02);box-shadow:0 12px 24px rgba(90,56,46,.2)}
+#mr .md button.on{background:var(--pk);box-shadow:inset 0 0 0 2px var(--br)}
+#mr .sm{background:var(--cr);border:1px solid var(--br);border-radius:24px;padding:28px;position:sticky;top:16px}
+#mr .rw{display:flex;justify-content:space-between;gap:12px;margin-bottom:14px}
+#mr .rw.t{border-top:1px solid var(--br);padding-top:18px;font-weight:700}
+#mr .sm .bt{width:100%;justify-content:center;margin-top:8px}
+#mr .ck{display:grid;grid-template-columns:1fr 340px;gap:28px;padding:24px 24px 72px;max-width:1200px;margin:0 auto;align-items:start}
+#mr .sw{display:flex;justify-content:space-between;align-items:center;max-width:1200px;margin:0 auto;padding:36px 24px 0;font-size:20px}
+#mr .sw>span{display:flex;align-items:center;gap:14px}#mr .sw .ic{width:44px;height:44px}
+#mr .sw button{background:none;border:0;font-weight:700;font-size:18px;transition:.2s}#mr .sw button:hover{transform:translateX(-4px);text-decoration:underline}
+#mr .ga{background:var(--gr);border:1px solid var(--br);border-radius:22px;padding:22px 24px;min-height:100px;white-space:pre-line;cursor:pointer;transition:transform .5s cubic-bezier(.34,1.56,.64,1),background .3s ease;width:100%;text-align:left;display:block;font-size:16px}
+#mr .ga:hover{background:#cfcfcf;transform:scale(1.01)}
+#mr .op{display:flex;align-items:center;gap:16px;background:var(--gr);border:1px solid var(--br);border-radius:22px;padding:18px 24px;transition:transform .5s cubic-bezier(.34,1.56,.64,1),background .3s ease,box-shadow .3s ease;width:100%;max-width:360px;font-size:16px;text-align:left}
+#mr .op:hover{transform:translateY(-3px)}
+#mr .op.on{background:var(--pk);box-shadow:inset 0 0 0 2px var(--br)}
+#mr .op i{width:26px;height:26px;border-radius:50%;border:1px solid var(--br);background:var(--pk);flex:none;position:relative}
+#mr .op.on i::after{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--br);animation:bp .3s}
+#mr .pl{height:26px;width:auto;min-width:64px;border-radius:4px}#mr .op .ic{width:40px;height:40px;color:var(--bk)}#mr .ops{display:flex;flex-wrap:wrap;gap:16px}
+#mr .ops .op{flex:1 1 280px}
+#mr .ops b{margin-left:auto;font-weight:700;font-style:normal;color:var(--bk)}
+/* modal, toast */
+#mr .mo{position:fixed;inset:0;background:rgba(90,56,46,.45);display:none;place-items:center;z-index:9999;padding:20px}
+#mr .mo.s{display:grid;animation:pg .3s}
+#mr .mb{background:var(--cr);border:1px solid var(--br);border-radius:24px;width:min(640px,100%);overflow:hidden;animation:pop .35s cubic-bezier(.3,1.4,.5,1)}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+#mr .mb h3{font-family:'DM Sans',sans-serif;font-size:17px;text-align:center;padding:20px;border-bottom:1px solid var(--br);color:var(--br)}
+#mr .mb form{padding:24px 32px 28px}
+#mr .mb label{display:block;margin:12px 0 6px;font-size:15px}
+#mr .mb input,#mr .mb textarea{width:100%;background:#F4F4F4;border:1px solid var(--br);border-radius:18px;padding:14px 18px;font:inherit;color:var(--br)}
+#mr .mb textarea{min-height:90px;resize:vertical}
+#mr .mb .ac{display:flex;gap:12px;justify-content:flex-end;margin-top:20px}
+#mr .ts{position:fixed;left:50%;bottom:28px;transform:translate(-50%,40px);background:var(--br);color:var(--cr);padding:14px 26px;border-radius:999px;opacity:0;pointer-events:none;transition:.35s;z-index:10000;font-size:15px;max-width:90vw;text-align:center}
+#mr .ts.s{opacity:1;transform:translate(-50%,0)}
+/* footer */
+#mr footer{background:var(--cr);border-top:1px solid var(--br);padding:56px 0}
+#mr .fg{display:grid;grid-template-columns:1.3fr .8fr 1fr 1fr 1.3fr;gap:28px;max-width:1200px;margin:0 auto;padding:0 24px}
+#mr footer h4{margin:0 0 20px;font-size:15px;color:var(--bk);font-weight:700}
+#mr footer a,#mr footer button.k{display:flex;align-items:center;gap:8px;background:none;border:0;padding:0;margin-bottom:18px;font-size:15px;text-align:left;transition:.2s}
+#mr footer a:hover,#mr footer button.k:hover{transform:translateX(4px);text-decoration:underline}
+#mr footer .lg{margin-bottom:28px}#mr footer .lg img{height:80px;min-width:150px}
+#mr footer p{font-size:15px;max-width:300px}
+@media(max-width:860px){
+#mr .nv{flex-wrap:wrap;padding:16px 12px 0}#mr .nb{padding:6px 10px}#mr .nb button{padding:8px 12px;font-size:13px}
+#mr .hero{grid-template-columns:1fr}#mr .hero .l,#mr .hero .r{max-width:none;text-align:center;justify-self:center}#mr .hero img{max-width:220px;margin:0 auto}#mr .hero .l{order:2}#mr .hero .r{order:3}#mr .hero div:has(.bt){text-align:center}
+#mr .ft3{grid-template-columns:1fr;border-radius:40px}
+#mr .tp,#mr .ab{grid-template-columns:repeat(2,1fr)}
+#mr .dt{grid-template-columns:1fr;gap:28px}#mr .dt .hd{gap:20px}
+#mr .g3{grid-template-columns:1fr;gap:20px}
+#mr .bn{grid-template-columns:1fr}#mr .bn>div{padding:36px 24px}
+#mr .tg{grid-template-columns:1fr}#mr .tg>div{gap:16px}#mr .ph{max-width:260px;margin:0 auto;order:-1}
+#mr .od,#mr .ck{grid-template-columns:1fr}#mr .sm{position:static}
+#mr .it{grid-template-columns:70px 1fr}#mr .it img{width:70px}#mr .it .qt,#mr .it .p2{grid-column:1/-1;justify-self:end}
+#mr .fg{grid-template-columns:1fr 1fr}#mr .fg>div:first-child{grid-column:1/-1}
+#mr .ar{display:none}
+}
+@media(prefers-reduced-motion:reduce){#mr *{animation:none!important;transition:none!important}}
+</style>
+
+<div id="mr">
+  <div class="nv" id="nav">
+    <div class="nb">
+      <button class="lg" data-go="home" aria-label="Beranda"><img src="URL_LOGO_MOCHAROLLE" alt="Logo Mocharolle"></button>
+      <button data-go="home" data-n="home">Beranda</button>
+      <button data-go="menu" data-n="menu">Menu</button>
+      <button data-go="about" data-n="about">Tentang Kami</button>
+    </div>
+    <button class="bt" id="cta" data-go="order">Yuk, Pesan! <span id="bagic"></span></button>
+  </div>
+
+  <main id="main"></main>
+
+  <footer>
+    <div class="fg" id="foot"></div>
+  </footer>
+
+  <div class="mo" id="modal" role="dialog" aria-modal="true">
+    <div class="mb">
+      <h3>Formulir Alamat Pengiriman</h3>
+      <form id="af">
+        <label for="fn">Nama Lengkap Penerima</label><input id="fn" required>
+        <label for="fp">Nomor Telepon</label><input id="fp" type="tel" required>
+        <label for="fa">Alamat Lengkap Penerima</label><textarea id="fa" required></textarea>
+        <div class="ac"><button type="button" class="bt" data-act="close">Batal</button><button type="submit" class="bt dk">Simpan Alamat</button></div>
+      </form>
+    </div>
+  </div>
+  <div class="ts" id="toast" role="status"></div>
+</div>
+
+<script>
+(function(){
+const R=document.getElementById('mr'),M=document.getElementById('main');
+/* ====== GANTI URL GAMBAR DI SINI (upload ke Media WordPress lalu paste URL-nya) ====== */
+const IMG={
+ s:{u:'URL_STRAWBERRY_TEGAK',c:'URL_STRAWBERRY_CARD',d:'URL_STRAWBERRY_DETAIL'},
+ o:{u:'URL_OREO_TEGAK',c:'URL_OREO_CARD',d:'URL_OREO_DETAIL'},
+ m:{u:'URL_MANGO_TEGAK',c:'URL_MANGO_CARD',d:'URL_MANGO_DETAIL'},
+ b:{u:'URL_UBE_TEGAK',c:'URL_UBE_CARD',d:'URL_UBE_DETAIL'},
+ banner:'URL_FOTO_BANNER_SIAP_COBAIN',
+ hp:'URL_GAMBAR_HP_INSTAGRAM',
+ logo:'URL_LOGO_MOCHAROLLE',
+ gopay:'URL_LOGO_GOPAY',
+ bca:'URL_LOGO_BCA'
+};
+const LINK={ig:'https://www.instagram.com/mocharolle/',fb:'https://www.facebook.com/profile.php?id=61560843256405&rdid=vM7sxweddhYYQ26t&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F18Z6VntmBW%2F#',tk:'https://www.tiktok.com/@mocharolle',ml:'mailto:mocharolle@gmail.com',wa:'https://wa.me/62881011413207'};
+const PRICE=23000,SHIP=12000,PICKUP='The Icon - BSD City\nBlok D3 No. 28\nJl. Horizon Broadway No.11, Sampora, Kec. Cisauk, Kabupaten Tangerang, Banten 15345';
+const P={
+ s:{n:'Strawberry Rolle',t:'Fruity - Sour - Sweet',d:'Krim lembut dengan strawberry segar, manis dan sedikit asam.',b:'buah strawberry'},
+ o:{n:'Oreo Rolle',t:'Chocolatey - Crunchy - Creamy',d:'Krim lembut berpadu remahan Oreo yang renyah di setiap gigitan.',b:'biskuit oreo'},
+ m:{n:'Mango Rolle',t:'Tropical - Sweet - Fruity',d:'Manis tropis dengan rasa mangga segar di setiap gigitan.',b:'buah mangga'},
+ b:{n:'Ube Rolle',t:'Creamy - Sweet - Delicate',d:'Perpaduan ube manis dan krim yang lumer di mulut.',b:'ubi ungu'}
+};
+const ORDER=['s','o','m','b'],HOME=['m','b','o','s'];
+const IC={
+ ig:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/>',
+ fb:'<circle cx="12" cy="12" r="9"/><path d="M13.500 20v-7h2.500l.4-3h-2.900V8.500c0-.8.4-1.300 1.400-1.300H16.500V4.700"/>',
+ tk:'<path d="M14 4v10.500a3.500 3.500 0 1 1-3.500-3.500M14 4c.4 2.200 1.800 3.600 4 3.800"/>',
+ ml:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+ wa:'<path d="M4 20l1.200-4A8 8 0 1 1 8 18.800z"/><path d="M9 9c0 3 3 6 6 6l1-1.500-2-1-1 .8c-1-.5-1.700-1.200-2.200-2.200l.8-1-1-2z"/>',
+ bag:'<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+ pu:'<path d="M6 9h10l-1 11H7z"/><path d="M10 9V6M3 5l5 1M14 5h6"/>',
+ dl:'<circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M9 17h6l-2-8h-3M3 8h5v5H3zM13 9h3"/>',
+ tr:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>',
+ cash:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 9.500v.01M18 14.500v.01"/>',
+ ev:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="m3 8 9 6 9-6"/>',
+ eo:'<path d="M3 10l9-6 9 6v9H3z"/><path d="m3 10 9 6 9-6"/><path d="M7 13V7h10v6"/>'
+};
+const ic=k=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
+const im=(s,a,c)=>`<img src="${s}" alt="${a}" loading="lazy"${c?` class="${c}"`:''}>`;
+const rp=n=>'Rp'+n.toLocaleString('id-ID');
+document.getElementById('bagic').innerHTML=ic('bag');
+document.querySelector('#nav .lg img').src=IMG.logo;
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const st={p:'home',m:'s',mode:null,ship:false,pay:null,addr:null};
+const cart={s:0,o:0,m:0,b:0};
+const cnt=()=>ORDER.reduce((a,k)=>a+cart[k],0),sub=()=>cnt()*PRICE;
+
+/* footer */
+document.getElementById('foot').innerHTML=`
+<div><button class="lg k" data-go="home" aria-label="Beranda"><img src="${IMG.logo}" alt="Logo Mocharolle"></button><p>Mochi Towel Dessert paling chewy se-Tangerang! Tanpa pemanis buatan, topping buah yang selalu fresh, dan ga pernah pelit filling cream.</p></div>
+<div><h4>JELAJAHI</h4><button class="k" data-go="home">Beranda</button><button class="k" data-go="menu" data-a="s">Menu</button><button class="k" data-go="about">Tentang Kita</button><button class="k" data-go="order">Yuk, Pesan</button></div>
+<div><h4>MENU</h4>${ORDER.map(k=>`<button class="k" data-go="menu" data-a="${k}">${P[k].n}</button>`).join('')}</div>
+<div><h4>TENTANG KITA</h4><button class="k" data-go="about">Kata Mereka</button></div>
+<div><h4>KONTAK RESMI</h4>
+<a href="${LINK.ig}" target="_blank" rel="noopener">${ic('ig')}@mocharolle</a>
+<a href="${LINK.fb}" target="_blank" rel="noopener">${ic('fb')}@mocharolle</a>
+<a href="${LINK.tk}" target="_blank" rel="noopener">${ic('tk')}@mocharolle</a>
+<a href="${LINK.ml}">${ic('ml')}mocharolle@gmail.com</a>
+<a href="${LINK.wa}" target="_blank" rel="noopener">${ic('wa')}+62 881-0114-13207</a></div>`;
+
+/* pages */
+const bannerCTA=`<div class="bn"><div><h2>SIAP COBAIN YANG<br>BIKIN NAGIH?</h2><p>Ketemu yang kamu suka? ♡ Yuk, pesan lewat WhatsApp Business kami.<br>Kami nggak sabar melayani kamu! ✨</p><button class="bt" data-go="order">Yuk, Pesan! ${ic('bag')}</button></div>${im(IMG.banner,'Mocharolle dalam kemasan')}</div>`;
+const card=(k,pes)=>`<div class="cd" data-go="menu" data-a="${k}" tabindex="0" role="link"><h3>${P[k].n}</h3><small>${P[k].t}</small><p>${P[k].d}</p>${im(IMG[k].c,P[k].n)}${pes?`<div class="pr">Rp23K</div><button class="bt dk" data-go="order">Pesan Sekarang</button>`:''}</div>`;
+const faqs=[['Kalo ga pakai pemanis buatan terus biar manis pakai apa?','Tenang aja, kita anti pemanis buatan! Manisnya Mocharolle murni pakai madu alami yang dipadukan sama krim lembut yang super light.'],['Berapa lama dessertnya tahan di suhu ruang atau kulkas?','Kalo disimpan di kulkas bisa tahan sampai 2 hari, tapi kalau di taruh di suhu ruang lebih baik dikonsumsi sebelum 6 jam yaa.'],['Apakah bisa kirim pakai ojek online?','Bisa dikirim pakai ojol, kamu tinggal pilih menu delivery di halaman Yuk, Pesan.']];
+const home=()=>`
+<section class="hero"><h1>Mocharolle</h1>
+<div class="l"><p>Mochi Towel Dessert paling chewy se-Tangerang!</p><br><p>Lembutnya kulit mochi, cream yang langsung meleleh dimulut, serta segernya topping buah dan melimpahnya oreo crumbs, bikin kamu ga akan cukup cuma beli satu!</p><br><button class="bt" data-go="menu" data-a="s">Intip Menu Kami</button></div>
+${im(IMG.s.u,'Strawberry Rolle')}
+<div class="r"><p>Bikinnya dadakan pakai cinta, soalnya tiap momen manis kamu layak dapat dessert yang spesial!</p></div></section>
+<div class="sc"></div>
+<div class="pkb"><div class="w">
+<div class="ft3"><div><h3>Lembut &amp; Kenyal</h3><p>Tekstur mochi lembut yang enak banget, pas di tiap gigitan.</p></div><div><h3>Kualitas Premium</h3><p>Dibuat khusus buat kamu pakai bahan-bahan pilihan, tanpa pemanis buatan.</p></div><div><h3>Momen Manis</h3><p>Bikin happy di setiap gigitan, tanpa pemanis buatan sama sekali!</p></div></div>
+<h2 class="sec">Menu Andalan Kami</h2>
+<div class="slw"><button class="ar a" data-act="sl" data-d="-1" aria-label="Sebelumnya">‹</button><div class="sl" id="sl">${HOME.map(k=>card(k,1)).join('')}</div><button class="ar b" data-act="sl" data-d="1" aria-label="Berikutnya">›</button></div>
+<h2 class="sec">Paling Sering Ditanya</h2>
+<div class="fq">${faqs.map(f=>`<div class="fi"><button class="fh" data-act="faq" aria-expanded="false"><span>${f[0]}</span><span class="ev"><span class="x">${ic('ev')}</span><span class="o">${ic('eo')}</span></span></button><div class="fa"><div><p>${f[1]}</p></div></div></div>`).join('')}</div>
+</div></div>`;
+const menu=()=>{const k=st.m,o=ORDER.filter(x=>x!==k),oth=o;
+return `<div class="tp">${ORDER.map(x=>`<button data-go="menu" data-a="${x}" aria-label="${P[x].n}" class="${x===k?'tl':''}">${im(IMG[x].u,P[x].n)}</button>`).join('')}</div>
+<div class="pkb" style="padding-top:64px"><div class="w"><div class="dt"><div class="im">${im(IMG[k].d,P[k].n)}</div><div><div class="hd"><h2>${P[k].n}</h2><span>23K</span></div><h4>Bahan-bahan :</h4><p>Tepung, tepung beras, mentega, telur, susu, krim, madu, ${P[k].b}</p><h4>Cara penyajian :</h4><p>Mocharolle sebaiknya disimpan di tempat dingin sebelum disajikan, lalu diamkan (10-15 menit) agar teksturnya lebih lembut. Setelah itu, potong sesuai selera menjadi beberapa bagian kecil agar lebih mudah dinikmati. Nikmati secara perlahan untuk merasakan perpaduan tekstur chewy dari mochi dan lembutnya isian krim.</p></div></div>
+<div class="ml"><h3>Klik Rasa Lainnya</h3><i></i></div><div class="g3">${oth.map(x=>card(x)).join('')}</div></div></div>${bannerCTA}`;};
+const bub=(u,t)=>`<a class="bb" href="${LINK.ig}" target="_blank" rel="noopener">${ic('ig')}<span><b>${u}</b>${t}</span></a>`;
+const about=()=>`<div class="ab">${ORDER.map(x=>`<button data-go="menu" data-a="${x}" aria-label="${P[x].n}">${im(IMG[x].u,P[x].n)}</button>`).join('')}</div>
+<section class="tt"><h2>Kata mereka tentang Mocharolle</h2><div class="tg">
+<div>${bub('@cintamago','Paling suka sama isian creamnya, dibanyakin pleasee')}${bub('@hamykecil','Di ubenya ada emasnya cuy')}<a class="bb" href="${LINK.ig}" target="_blank" rel="noopener">${ic('ig')}<span>Yuk, kirim testimoni kamu tentang Mocharolle ke sini!</span></a></div>
+<div class="ph">${IMG.hp?im(IMG.hp,'Profil Instagram Mocharolle'):''}</div>
+<div>${bub('@aldo.prmnaa','Enak banget mangganya seger, puas deh pokoknya')}${bub('@pipiwww_09','Kata aku mah kamu buka di samping mulut aku aja')}${bub('@instahatesme_','Deymm jadi pengen beli lagi')}</div></div></section>`;
+const order=()=>`<div class="od"><div class="pn" style="padding:8px 28px">${ORDER.map(k=>`<div class="it"><img src="${IMG[k].d}" alt="${P[k].n}"><div><b>${P[k].n}</b>${P[k].t}<div class="p">${rp(PRICE)}</div></div><div class="qt p2"><button class="tr" data-act="del" data-k="${k}" aria-label="Hapus">${ic('tr')}</button><button data-act="q" data-k="${k}" data-d="-1" aria-label="Kurangi">−</button><output id="q${k}">${cart[k]}</output><button data-act="q" data-k="${k}" data-d="1" aria-label="Tambah">+</button></div></div>`).join('')}</div>
+<div><div class="md"><button data-act="mode" data-m="pickup" class="${st.mode==='pickup'?'on':''}">${ic('pu')}Pick Up</button><button data-act="mode" data-m="delivery" class="${st.mode==='delivery'?'on':''}">${ic('dl')}Delivery</button></div>
+<div class="sm" style="margin-top:36px"><div class="rw"><span>Subtotal</span><b id="subt">${rp(sub())}</b></div><button class="bt" data-act="co" id="cob">Checkout (${cnt()})</button></div></div></div>`;
+const sumList=()=>`<div class="pn"><h3>Ringkasan Pesanan</h3>${ORDER.filter(k=>cart[k]).map(k=>`<div class="it" style="grid-template-columns:100px 1fr auto"><img src="${IMG[k].d}" alt="${P[k].n}"><div><b>${P[k].n}</b>${P[k].t}<div class="p">${cart[k]} Pcs</div></div><b>${rp(cart[k]*PRICE)}</b></div>`).join('')||'<p>Belum ada pesanan. Pilih menu dulu di halaman Yuk, Pesan.</p>'}</div>`;
+const pays=(cash)=>`<div class="pn"><h3>Metode Pembayaran</h3><div class="ops"><button class="op ${st.pay==='gopay'?'on':''}" data-act="pay" data-v="gopay"><i></i><img class="pl" src="${IMG.gopay}" alt="Logo GoPay"><span>GOPAY</span></button><button class="op ${st.pay==='bca'?'on':''}" data-act="pay" data-v="bca"><i></i><img class="pl" src="${IMG.bca}" alt="Logo BCA"><span>Virtual Account</span></button>${cash?`<button class="op ${st.pay==='cash'?'on':''}" data-act="pay" data-v="cash"><i></i>${ic('cash')}<span>CASH</span></button>`:''}</div></div>`;
+const total=(d)=>`<div class="sm"><div class="rw"><span>Subtotal</span><b>${rp(sub())}</b></div>${d?`<div class="rw"><span>Biaya Pengantaran</span><b>${rp(SHIP)}</b></div>`:''}<div class="rw t"><span>Total</span><span>${rp(sub()+(d?SHIP:0))}</span></div><button class="bt" data-act="bayar">Bayar Pesanan</button></div>`;
+const delivery=()=>{const a=st.addr;return `<div class="sw"><span>${ic('dl')}Delivery</span><button data-act="swap" data-m="pickup">Ubah ke Pick Up</button></div><div class="ck"><div>
+<div class="pn"><h3>Alamat Pengiriman</h3><button class="ga" data-act="addr">${a?`<b>${esc(a.n)}</b>\n${esc(a.p)}\n${esc(a.a)}`:'Isi nama dan alamat pengiriman di sini'}</button><hr style="border:0;border-top:1px solid var(--br);margin:20px 0"><button class="bt" data-act="addr">Ubah Alamat Pengiriman</button></div>
+<div class="pn"><h3>Pengiriman</h3><button class="op ${st.ship?'on':''}" style="max-width:300px" data-act="ship"><i></i>Instan - Grab<b>${rp(SHIP)}</b></button></div>
+${pays(0)}${sumList()}</div>${total(1)}</div>`;};
+const pickup=()=>`<div class="sw"><span>${ic('pu')}Pick Up</span><button data-act="swap" data-m="delivery">Ubah ke Delivery</button></div><div class="ck"><div>
+<div class="pn"><h3>Alamat Penjemputan</h3><div class="ga" style="cursor:default">${PICKUP}</div></div>${pays(1)}${sumList()}</div>${total(0)}</div>`;
+const PG={home,menu,about,order,delivery,pickup};
+
+/* router */
+function go(p,a){
+ if(p==='menu'&&a)st.m=a; st.p=p;
+ if(p==='delivery'||p==='pickup'){st.mode=p;st.pay=null;}
+ M.classList.add('out');clearTimeout(go.t);
+ go.t=setTimeout(()=>{M.classList.remove('out');draw(1);},220);
+}
+function draw(anim){
+ M.innerHTML=PG[st.p]();
+ R.classList.toggle('pinkbg',['order','delivery','pickup'].includes(st.p));
+ document.getElementById('cta').style.display=['order','delivery','pickup'].includes(st.p)?'none':'';
+ R.querySelectorAll('[data-n]').forEach(b=>b.classList.toggle('on',b.dataset.n===st.p));
+ if(anim){M.classList.remove('pg');void M.offsetWidth;M.classList.add('pg');R.scrollIntoView({behavior:'smooth',block:'start'});}
+}
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('s');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('s'),2800);}
+const modal=document.getElementById('modal');
+const bump=k=>{const o=document.getElementById('q'+k);if(o){o.classList.remove('bump');void o.offsetWidth;o.classList.add('bump');}};
+function upd(){document.getElementById('subt').textContent=rp(sub());document.getElementById('cob').textContent='Checkout ('+cnt()+')';}
+
+R.addEventListener('click',e=>{
+ const g=e.target.closest('[data-go]');
+ const a=e.target.closest('[data-act]');
+ if(a&&(!g||a.contains(g)||g.contains(a)&&a!==g)){ /* tombol aksi menang */ }
+ if(a){const d=a.dataset;
+  switch(d.act){
+   case'q':{cart[d.k]=Math.max(0,cart[d.k]+ +d.d);document.getElementById('q'+d.k).textContent=cart[d.k];bump(d.k);upd();break}
+   case'del':{cart[d.k]=0;document.getElementById('q'+d.k).textContent=0;upd();break}
+   case'mode':{st.mode=d.m;draw();break}
+   case'co':{if(!cnt())return toast('Pilih minimal 1 menu dulu ya');if(!st.mode)return toast('Pilih Pick Up atau Delivery dulu ya');go(st.mode);break}
+   case'swap':go(d.m);break;
+   case'pay':st.pay=d.v;draw();break;
+   case'ship':st.ship=!st.ship;draw();break;
+   case'faq':{const f=a.parentElement,o=f.classList.toggle('open');a.setAttribute('aria-expanded',o);break}
+   case'sl':{const s=document.getElementById('sl');s.scrollBy({left:+d.d*320,behavior:'smooth'});break}
+   case'addr':{const x=st.addr||{};$('fn').value=x.n||'';$('fp').value=x.p||'';$('fa').value=x.a||'';modal.classList.add('s');setTimeout(()=>$('fn').focus(),50);break}
+   case'close':modal.classList.remove('s');break;
+   case'bayar':{
+    if(!cnt())return toast('Keranjang masih kosong');
+    if(st.p==='delivery'&&!st.addr)return toast('Isi alamat pengiriman dulu ya');
+    if(st.p==='delivery'&&!st.ship)return toast('Pilih layanan pengiriman dulu ya');
+    if(!st.pay)return toast('Pilih metode pembayaran dulu ya');
+    const dl=st.p==='delivery',tot=sub()+(dl?SHIP:0);
+    const t=`Halo Mocharolle, aku mau pesan:\n${ORDER.filter(k=>cart[k]).map(k=>`- ${P[k].n} x${cart[k]}`).join('\n')}\n\n${dl?'Delivery (Grab) ke:\n'+st.addr.n+' ('+st.addr.p+')\n'+st.addr.a:'Pick Up di The Icon - BSD City'}\nPembayaran: ${st.pay.toUpperCase()}\nTotal: ${rp(tot)}`;
+    toast('Pesanan dikirim lewat WhatsApp ✨');window.open(LINK.wa+'?text='+encodeURIComponent(t),'_blank');break}
+  }
+  return;
+ }
+ if(g){go(g.dataset.go,g.dataset.a);}
+});
+R.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.cd[data-go]'))go(e.target.dataset.go,e.target.dataset.a);if(e.key==='Escape')modal.classList.remove('s');});
+document.getElementById('af').addEventListener('submit',e=>{e.preventDefault();st.addr={n:$('fn').value.trim(),p:$('fp').value.trim(),a:$('fa').value.trim()};modal.classList.remove('s');draw();toast('Alamat tersimpan');});
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('s');});
+draw();
+})();
+</script>
+</body>
+</html>
