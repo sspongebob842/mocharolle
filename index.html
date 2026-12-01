@@ -89,10 +89,11 @@
 #mr .ml{display:flex;align-items:center;gap:16px;margin:48px 0 28px}
 #mr .ml h3{font-size:28px;white-space:nowrap}#mr .ml i{flex:1;height:1px;background:var(--br)}
 #mr .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
-#mr .bn{display:grid;grid-template-columns:1fr 400px;background:var(--cr);max-width:1200px;margin:72px auto 0;align-items:stretch}
-#mr .bn>div{padding:40px 24px;display:flex;flex-direction:column;gap:20px;align-items:flex-start;justify-content:center}
-#mr .bn h2{font-size:clamp(28px,4vw,44px)}
-#mr .bn img{width:400px;height:347px;object-fit:cover;display:block}
+#mr .bn{background:var(--cr)}
+#mr .bi{display:grid;grid-template-columns:1fr 400px;gap:40px;max-width:1200px;margin:0 auto;padding:48px 24px;align-items:center}
+#mr .bi>div{display:flex;flex-direction:column;gap:20px;align-items:flex-start;justify-content:center}
+#mr .bi h2{font-size:clamp(28px,4vw,44px)}
+#mr .bi img{width:400px;height:347px;object-fit:cover;display:block;border-radius:24px;box-shadow:0 8px 20px rgba(90,56,46,.15)}
 /* about */
 #mr .ab{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:40px 24px 48px;max-width:1200px;margin:0 auto}
 #mr .ab button{background:none;border:0;padding:0;transition:transform .6s cubic-bezier(.34,1.56,.64,1)}
@@ -177,7 +178,7 @@
 #mr .dt{grid-template-columns:1fr;gap:28px}#mr .dt .hd{gap:20px}
 #mr .dt .im{max-width:240px;margin:0 auto}
 #mr .g3{grid-template-columns:1fr;gap:20px}
-#mr .bn{grid-template-columns:1fr}#mr .bn>div{padding:36px 24px}#mr .bn img{width:100%;height:auto;aspect-ratio:538/466}
+#mr .bi{grid-template-columns:1fr;gap:28px;padding:36px 24px}#mr .bi img{width:100%;height:auto;aspect-ratio:400/347}
 #mr .tg{grid-template-columns:1fr}#mr .tg>div{gap:16px}#mr .ph{max-width:260px;margin:0 auto;order:-1}
 #mr .od,#mr .ck{grid-template-columns:1fr}#mr .sm{position:static}
 #mr .it{grid-template-columns:70px 1fr}#mr .it img{width:70px}#mr .it .qt,#mr .it .p2{grid-column:1/-1;justify-self:end}
@@ -212,6 +213,16 @@
         <label for="fp">Nomor Telepon</label><input id="fp" type="tel" required>
         <label for="fa">Alamat Lengkap Penerima</label><textarea id="fa" required></textarea>
         <div class="ac"><button type="button" class="bt" data-act="close">Batal</button><button type="submit" class="bt dk">Simpan Alamat</button></div>
+      </form>
+    </div>
+  </div>
+  <div class="mo" id="modal2" role="dialog" aria-modal="true">
+    <div class="mb">
+      <h3>Formulir Identitas Pemesan</h3>
+      <form id="af2">
+        <label for="in2n">Nama Lengkap Pemesan</label><input id="in2n" required>
+        <label for="in2p">Nomor Telepon</label><input id="in2p" type="tel" required>
+        <div class="ac"><button type="button" class="bt" data-act="close">Batal</button><button type="submit" class="bt dk">Simpan Identitas</button></div>
       </form>
     </div>
   </div>
@@ -264,7 +275,7 @@ document.querySelector('#nav .lg img').src=IMG.logo;
 const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-const st={p:'home',m:'s',mode:null,ship:false,pay:null,addr:null};
+const st={p:'home',m:'s',mode:null,ship:false,pay:null,addr:null,id:null};
 const cart={s:0,o:0,m:0,b:0};
 const cnt=()=>ORDER.reduce((a,k)=>a+cart[k],0),sub=()=>cnt()*PRICE;
 
@@ -282,7 +293,7 @@ document.getElementById('foot').innerHTML=`
 <a href="${LINK.wa}" target="_blank" rel="noopener">${ic('wa')}+62 881-0114-13207</a></div>`;
 
 /* pages */
-const bannerCTA=`<div class="bn"><div><h2>SIAP COBAIN YANG<br>BIKIN NAGIH?</h2><p>Ketemu yang kamu suka? ♡ Yuk, pesan lewat WhatsApp Business kami.<br>Kami nggak sabar melayani kamu! ✨</p><button class="bt" data-go="order">Yuk, Pesan! ${ic('bag')}</button></div>${im(IMG.banner,'Mocharolle dalam kemasan')}</div>`;
+const bannerCTA=`<div class="bn"><div class="bi"><div><h2>SIAP COBAIN YANG<br>BIKIN NAGIH?</h2><p>Ketemu yang kamu suka? ♡ Yuk, pesan lewat WhatsApp Business kami.<br>Kami nggak sabar melayani kamu! ✨</p><button class="bt" data-go="order">Yuk, Pesan! ${ic('bag')}</button></div>${im(IMG.banner,'Mocharolle dalam kemasan')}</div></div>`;
 const card=(k,pes)=>`<div class="cd" data-go="menu" data-a="${k}" tabindex="0" role="link"><h3>${P[k].n}</h3><small>${P[k].t}</small><p>${P[k].d}</p>${im(IMG[k].c,P[k].n)}${pes?`<div class="pr">Rp23K</div><button class="bt dk" data-go="order">Pesan Sekarang</button>`:''}</div>`;
 const faqs=[['Kalo ga pakai pemanis buatan terus biar manis pakai apa?','Tenang aja, kita anti pemanis buatan! Manisnya Mocharolle murni pakai madu alami yang dipadukan sama krim lembut yang super light.'],['Berapa lama dessertnya tahan di suhu ruang atau kulkas?','Kalo disimpan di kulkas bisa tahan sampai 2 hari, tapi kalau di taruh di suhu ruang lebih baik dikonsumsi sebelum 6 jam yaa.'],['Apakah bisa kirim pakai ojek online?','Bisa dikirim pakai ojol, kamu tinggal pilih menu delivery di halaman Yuk, Pesan.']];
 const home=()=>`
@@ -319,6 +330,7 @@ const delivery=()=>{const a=st.addr;return `<div class="sw"><span>${ic('dl')}Del
 <div class="pn"><h3>Pengiriman</h3><button class="op ${st.ship?'on':''}" style="max-width:300px" data-act="ship"><i></i>Instan - Grab<b>${rp(SHIP)}</b></button></div>
 ${pays(0)}${sumList()}</div>${total(1)}</div>`;};
 const pickup=()=>`<div class="sw"><span>${ic('pu')}Pick Up</span><button data-act="swap" data-m="delivery">Ubah ke Delivery</button></div><div class="ck"><div>
+<div class="pn"><h3>Identitas Pemesan</h3><button class="ga" data-act="ident">${st.id?`<b>${esc(st.id.n)}</b>\n${esc(st.id.p)}`:'Isi nama dan nomor telepon di sini'}</button><hr style="border:0;border-top:1px solid var(--br);margin:20px 0"><button class="bt" data-act="ident">Ubah Identitas</button></div>
 <div class="pn"><h3>Alamat Penjemputan</h3><div class="ga" style="cursor:default">${PICKUP}</div></div>${pays(1)}${sumList()}</div>${total(0)}</div>`;
 const PG={home,menu,about,order,delivery,pickup};
 
@@ -337,7 +349,7 @@ function draw(anim){
  if(anim){M.classList.remove('pg');void M.offsetWidth;M.classList.add('pg');R.scrollIntoView({behavior:'smooth',block:'start'});}
 }
 function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('s');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('s'),2800);}
-const modal=document.getElementById('modal');
+const modal=document.getElementById('modal'),modal2=document.getElementById('modal2');
 const bump=k=>{const o=document.getElementById('q'+k);if(o){o.classList.remove('bump');void o.offsetWidth;o.classList.add('bump');}};
 function upd(){document.getElementById('subt').textContent=rp(sub());document.getElementById('cob').textContent='Checkout ('+cnt()+')';}
 
@@ -357,23 +369,27 @@ R.addEventListener('click',e=>{
    case'faq':{const f=a.parentElement,o=f.classList.toggle('open');a.setAttribute('aria-expanded',o);break}
    case'sl':{const s=document.getElementById('sl');s.scrollBy({left:+d.d*320,behavior:'smooth'});break}
    case'addr':{const x=st.addr||{};$('fn').value=x.n||'';$('fp').value=x.p||'';$('fa').value=x.a||'';modal.classList.add('s');setTimeout(()=>$('fn').focus(),50);break}
-   case'close':modal.classList.remove('s');break;
+   case'ident':{const x=st.id||{};$('in2n').value=x.n||'';$('in2p').value=x.p||'';modal2.classList.add('s');setTimeout(()=>$('in2n').focus(),50);break}
+   case'close':modal.classList.remove('s');modal2.classList.remove('s');break;
    case'bayar':{
     if(!cnt())return toast('Keranjang masih kosong');
     if(st.p==='delivery'&&!st.addr)return toast('Isi alamat pengiriman dulu ya');
     if(st.p==='delivery'&&!st.ship)return toast('Pilih layanan pengiriman dulu ya');
+    if(st.p==='pickup'&&!st.id)return toast('Isi nama dan nomor telepon dulu ya');
     if(!st.pay)return toast('Pilih metode pembayaran dulu ya');
     const dl=st.p==='delivery',tot=sub()+(dl?SHIP:0);
-    const t=`Halo Mocharolle, aku mau pesan:\n${ORDER.filter(k=>cart[k]).map(k=>`- ${P[k].n} x${cart[k]}`).join('\n')}\n\n${dl?'Delivery (Grab) ke:\n'+st.addr.n+' ('+st.addr.p+')\n'+st.addr.a:'Pick Up di The Icon - BSD City'}\nPembayaran: ${st.pay.toUpperCase()}\nTotal: ${rp(tot)}`;
+    const t=`Halo Mocharolle, aku mau pesan:\n${ORDER.filter(k=>cart[k]).map(k=>`- ${P[k].n} x${cart[k]}`).join('\n')}\n\n${dl?'Delivery (Grab) ke:\n'+st.addr.n+' ('+st.addr.p+')\n'+st.addr.a:'Pick Up di The Icon - BSD City\nAtas nama: '+st.id.n+' ('+st.id.p+')'}\nPembayaran: ${st.pay.toUpperCase()}\nTotal: ${rp(tot)}`;
     toast('Pesanan dikirim lewat WhatsApp ✨');window.open(LINK.wa+'?text='+encodeURIComponent(t),'_blank');break}
   }
   return;
  }
  if(g){go(g.dataset.go,g.dataset.a);}
 });
-R.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.cd[data-go]'))go(e.target.dataset.go,e.target.dataset.a);if(e.key==='Escape')modal.classList.remove('s');});
+R.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.cd[data-go]'))go(e.target.dataset.go,e.target.dataset.a);if(e.key==='Escape'){modal.classList.remove('s');modal2.classList.remove('s');}});
 document.getElementById('af').addEventListener('submit',e=>{e.preventDefault();st.addr={n:$('fn').value.trim(),p:$('fp').value.trim(),a:$('fa').value.trim()};modal.classList.remove('s');draw();toast('Alamat tersimpan');});
+document.getElementById('af2').addEventListener('submit',e=>{e.preventDefault();st.id={n:$('in2n').value.trim(),p:$('in2p').value.trim()};modal2.classList.remove('s');draw();toast('Identitas tersimpan');});
 modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('s');});
+modal2.addEventListener('click',e=>{if(e.target===modal2)modal2.classList.remove('s');});
 draw();
 })();
 </script>
