@@ -6,7 +6,7 @@
   <title>Mocharolle</title>
 </head>
 <body style="margin:0">
-<!-- MOCHAROLLE — tempel seluruh isi file ini ke widget "HTML" Elementor (set section/container ke Full Width) -->
+<!-- MOCHAROLLE v2 — tempel seluruh isi file ini ke widget "HTML" Elementor (set section/container ke Full Width) -->
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Parastoo:wght@400;700&display=swap" rel="stylesheet">
 <style>
 #mr{--br:#5A382E;--pk:#F8DCE7;--bk:#000000;--cr:#FDFDF5;--gr:#D9D9D9;font-family:'DM Sans',sans-serif;color:var(--br);background:var(--cr);overflow-x:hidden;position:relative;line-height:1.5}
@@ -29,6 +29,7 @@
 #mr .bt:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 10px 22px rgba(90,56,46,.22)}
 #mr .bt:active{transform:scale(.95);box-shadow:0 2px 6px rgba(90,56,46,.2);transition-duration:.12s}
 #mr .bt.dk{background:var(--br);color:var(--cr)}
+#mr .bt:disabled{opacity:.6;cursor:wait;transform:none;box-shadow:none}
 /* page anim */
 #mr .pg>*{animation:up .9s cubic-bezier(.22,1,.36,1) backwards}#mr .pg>*:nth-child(2){animation-delay:.1s}#mr .pg>*:nth-child(3){animation-delay:.2s}#mr .pg>*:nth-child(4){animation-delay:.3s}
 #mr main{display:block;transition:opacity .22s ease,transform .22s ease}#mr main.out{opacity:0;transform:translateY(-8px)}#mr{transition:background-color .6s ease}
@@ -149,6 +150,8 @@
 #mr .pl{display:block;height:28px;width:auto;max-width:96px;object-fit:contain;border-radius:4px}#mr .op .ic{width:40px;height:40px;color:var(--bk)}#mr .ops{display:flex;flex-wrap:wrap;gap:16px}
 #mr .ops .op{flex:1 1 280px}
 #mr .ops b{margin-left:auto;font-weight:700;font-style:normal;color:var(--bk)}
+/* catatan pesanan */
+#mr .nt{width:100%;background:var(--gr);border:1px solid var(--br);border-radius:18px;padding:14px 18px;font:inherit;color:var(--br);min-height:80px;resize:vertical}
 /* modal, toast */
 #mr .mo{position:fixed;inset:0;background:rgba(90,56,46,.45);display:none;place-items:center;z-index:9999;padding:20px}
 #mr .mo.s{display:grid;animation:pg .3s}
@@ -160,6 +163,22 @@
 #mr .mb input,#mr .mb textarea{width:100%;background:#F4F4F4;border:1px solid var(--br);border-radius:18px;padding:14px 18px;font:inherit;color:var(--br)}
 #mr .mb textarea{min-height:90px;resize:vertical}
 #mr .mb .ac{display:flex;gap:12px;justify-content:flex-end;margin-top:20px}
+/* modal pembayaran */
+#mr #modal3 .mb{max-height:92vh;overflow-y:auto;width:min(480px,100%)}
+#mr .pq{padding:24px 28px 28px;text-align:center}
+#mr .pq .oid{font-size:13px;margin-bottom:4px}
+#mr .pq .tot{font-family:'Parastoo',serif;font-size:38px;color:var(--bk);line-height:1.2;margin-bottom:6px}
+#mr .pq .lbl{font-size:14px;margin-bottom:4px}
+#mr .pq .qr{width:min(260px,72%);aspect-ratio:1;margin:16px auto;background:#fff;border:1px solid var(--br);border-radius:20px;display:grid;place-items:center;padding:12px;font-size:13px;overflow:hidden}
+#mr .pq .qr img{width:100%;height:100%;object-fit:contain;display:block}
+#mr .pq .qr.ph2{border-style:dashed;color:var(--br)}
+#mr .pq .va{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--gr);border:1px solid var(--br);border-radius:18px;padding:14px 18px;margin:12px 0 8px;text-align:left}
+#mr .pq .va b{font-size:20px;letter-spacing:.05em;color:var(--bk);word-break:break-all}
+#mr .pq .va button{background:var(--pk);border:1px solid var(--br);border-radius:999px;padding:6px 16px;font-size:13px;flex:none}
+#mr .pq .nm{font-size:14px;margin-bottom:14px}
+#mr .pq ol{text-align:left;font-size:14px;margin:14px 0 18px;padding-left:20px}
+#mr .pq .ac{display:flex;flex-direction:column;gap:10px}
+#mr .pq .ac .bt{justify-content:center;width:100%}
 #mr .ts{position:fixed;left:50%;bottom:28px;transform:translate(-50%,40px);background:var(--br);color:var(--cr);padding:14px 26px;border-radius:999px;opacity:0;pointer-events:none;transition:.35s;z-index:10000;font-size:15px;max-width:90vw;text-align:center}
 #mr .ts.s{opacity:1;transform:translate(-50%,0)}
 /* footer */
@@ -210,7 +229,7 @@
       <h3>Formulir Alamat Pengiriman</h3>
       <form id="af">
         <label for="fn">Nama Lengkap Penerima</label><input id="fn" required>
-        <label for="fp">Nomor Telepon</label><input id="fp" type="tel" required>
+        <label for="fp">Nomor Telepon</label><input id="fp" type="tel" required pattern="[0-9+ \-]{9,16}" title="Masukkan nomor telepon yang valid, contoh: 081234567890">
         <label for="fa">Alamat Lengkap Penerima</label><textarea id="fa" required></textarea>
         <div class="ac"><button type="button" class="bt" data-act="close">Batal</button><button type="submit" class="bt dk">Simpan Alamat</button></div>
       </form>
@@ -221,9 +240,16 @@
       <h3>Formulir Identitas Pemesan</h3>
       <form id="af2">
         <label for="in2n">Nama Lengkap Pemesan</label><input id="in2n" required>
-        <label for="in2p">Nomor Telepon</label><input id="in2p" type="tel" required>
+        <label for="in2p">Nomor Telepon</label><input id="in2p" type="tel" required pattern="[0-9+ \-]{9,16}" title="Masukkan nomor telepon yang valid, contoh: 081234567890">
         <div class="ac"><button type="button" class="bt" data-act="close">Batal</button><button type="submit" class="bt dk">Simpan Identitas</button></div>
       </form>
+    </div>
+  </div>
+  <!-- pop-up pembayaran (isinya dibuat otomatis oleh script sesuai metode yang dipilih) -->
+  <div class="mo" id="modal3" role="dialog" aria-modal="true" aria-labelledby="m3t">
+    <div class="mb">
+      <h3 id="m3t">Pembayaran</h3>
+      <div class="pq" id="m3b"></div>
     </div>
   </div>
   <div class="ts" id="toast" role="status"></div>
@@ -232,7 +258,10 @@
 <script>
 (function(){
 const R=document.getElementById('mr'),M=document.getElementById('main');
-/* ====== GANTI URL GAMBAR DI SINI (upload ke Media WordPress lalu paste URL-nya) ====== */
+
+/* ====================================================================
+   1) GANTI URL GAMBAR DI SINI (upload ke Media WordPress lalu paste URL-nya)
+   ==================================================================== */
 const IMG={
  s:{u:'beri.png',c:'beri.png',d:'beri.png'},
  o:{u:'or.png',c:'or.png',d:'or.png'},
@@ -244,6 +273,25 @@ const IMG={
  gopay:'gopey.png',
  bca:'bca.png'
 };
+
+/* ====================================================================
+   2) DATA PEMBAYARAN — ISI SENDIRI
+   - gopay.qr   : URL gambar QR GoPay Mocharolle (upload ke Media WordPress)
+   - bca.va     : nomor Virtual Account Mocharolle
+   - atasNama   : nama yang tampil di pop-up
+   Selama masih berisi "URL_..." atau "XXXX", pop-up menampilkan kotak placeholder.
+   ==================================================================== */
+const PAY={
+ gopay:{judul:'Bayar dengan GoPay',qr:'URL_QR_GOPAY_MOCHAROLLE',atasNama:'a.n. Mocharolle (GoPay)'},
+ bca:{judul:'Bayar dengan Virtual Account',bank:'BCA Virtual Account',va:'XXXX XXXX XXXX XXXX',atasNama:'a.n. Mocharolle'}
+};
+
+/* ====================================================================
+   3) URL GOOGLE APPS SCRIPT (opsional) — pesanan otomatis tercatat di Google Sheets
+   Kosongkan ('') kalau belum dibuat; website tetap jalan, hanya tanpa pencatatan.
+   ==================================================================== */
+const SHEET_URL='';  // contoh: 'https://script.google.com/macros/s/XXXXXXXX/exec'
+
 const LINK={ig:'https://www.instagram.com/mocharolle/',fb:'https://www.facebook.com/profile.php?id=61560843256405&rdid=vM7sxweddhYYQ26t&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F18Z6VntmBW%2F#',tk:'https://www.tiktok.com/@mocharolle',ml:'mailto:mocharolle@gmail.com',wa:'https://wa.me/62881011413207'};
 const PRICE=23000,SHIP=12000,PICKUP='The Icon - BSD City\nBlok D3 No. 28\nJl. Horizon Broadway No.11, Sampora, Kec. Cisauk, Kabupaten Tangerang, Banten 15345';
 const P={
@@ -275,7 +323,7 @@ document.querySelector('#nav .lg img').src=IMG.logo;
 const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-const st={p:'home',m:'s',mode:null,ship:false,pay:null,addr:null,id:null};
+const st={p:'home',m:'s',mode:null,ship:false,pay:null,addr:null,id:null,note:'',cur:null};
 const cart={s:0,o:0,m:0,b:0};
 const cnt=()=>ORDER.reduce((a,k)=>a+cart[k],0),sub=()=>cnt()*PRICE;
 
@@ -323,15 +371,16 @@ const order=()=>`<div class="od"><div class="pn" style="padding:8px 28px">${ORDE
 <div><div class="md"><button data-act="mode" data-m="pickup" class="${st.mode==='pickup'?'on':''}">${ic('pu')}Pick Up</button><button data-act="mode" data-m="delivery" class="${st.mode==='delivery'?'on':''}">${ic('dl')}Delivery</button></div>
 <div class="sm" style="margin-top:36px"><div class="rw"><span>Subtotal</span><b id="subt">${rp(sub())}</b></div><button class="bt" data-act="co" id="cob">Checkout (${cnt()})</button></div></div></div>`;
 const sumList=()=>`<div class="pn"><h3>Ringkasan Pesanan</h3>${ORDER.filter(k=>cart[k]).map(k=>`<div class="it" style="grid-template-columns:100px 1fr auto"><img src="${IMG[k].d}" alt="${P[k].n}"><div><b>${P[k].n}</b>${P[k].t}<div class="p">${cart[k]} Pcs</div></div><b>${rp(cart[k]*PRICE)}</b></div>`).join('')||'<p>Belum ada pesanan. Pilih menu dulu di halaman Yuk, Pesan.</p>'}</div>`;
+const noteBox=()=>`<div class="pn"><h3>Catatan untuk Mocharolle (opsional)</h3><textarea class="nt" id="note" placeholder="Contoh: tanpa lilin, diambil jam 4 sore, titip ucapan ulang tahun">${esc(st.note)}</textarea></div>`;
 const pays=(cash)=>`<div class="pn"><h3>Metode Pembayaran</h3><div class="ops"><button class="op ${st.pay==='gopay'?'on':''}" data-act="pay" data-v="gopay"><i></i><img class="pl" src="${IMG.gopay}" alt="Logo GoPay"><span>GOPAY</span></button><button class="op ${st.pay==='bca'?'on':''}" data-act="pay" data-v="bca"><i></i><img class="pl" src="${IMG.bca}" alt="Logo BCA"><span>Virtual Account</span></button>${cash?`<button class="op ${st.pay==='cash'?'on':''}" data-act="pay" data-v="cash"><i></i>${ic('cash')}<span>CASH</span></button>`:''}</div></div>`;
 const total=(d)=>`<div class="sm"><div class="rw"><span>Subtotal</span><b>${rp(sub())}</b></div>${d?`<div class="rw"><span>Biaya Pengantaran</span><b>${rp(SHIP)}</b></div>`:''}<div class="rw t"><span>Total</span><span>${rp(sub()+(d?SHIP:0))}</span></div><button class="bt" data-act="bayar">Bayar Pesanan</button></div>`;
 const delivery=()=>{const a=st.addr;return `<div class="sw"><span>${ic('dl')}Delivery</span><button data-act="swap" data-m="pickup">Ubah ke Pick Up</button></div><div class="ck"><div>
 <div class="pn"><h3>Alamat Pengiriman</h3><button class="ga" data-act="addr">${a?`<b>${esc(a.n)}</b>\n${esc(a.p)}\n${esc(a.a)}`:'Isi nama dan alamat pengiriman di sini'}</button><hr style="border:0;border-top:1px solid var(--br);margin:20px 0"><button class="bt" data-act="addr">Ubah Alamat Pengiriman</button></div>
 <div class="pn"><h3>Pengiriman</h3><button class="op ${st.ship?'on':''}" style="max-width:300px" data-act="ship"><i></i>Instan - Grab<b>${rp(SHIP)}</b></button></div>
-${pays(0)}${sumList()}</div>${total(1)}</div>`;};
+${pays(0)}${noteBox()}${sumList()}</div>${total(1)}</div>`;};
 const pickup=()=>`<div class="sw"><span>${ic('pu')}Pick Up</span><button data-act="swap" data-m="delivery">Ubah ke Delivery</button></div><div class="ck"><div>
 <div class="pn"><h3>Identitas Pemesan</h3><button class="ga" data-act="ident">${st.id?`<b>${esc(st.id.n)}</b>\n${esc(st.id.p)}`:'Isi nama dan nomor telepon di sini'}</button><hr style="border:0;border-top:1px solid var(--br);margin:20px 0"><button class="bt" data-act="ident">Ubah Identitas</button></div>
-<div class="pn"><h3>Alamat Penjemputan</h3><div class="ga" style="cursor:default">${PICKUP}</div></div>${pays(1)}${sumList()}</div>${total(0)}</div>`;
+<div class="pn"><h3>Alamat Penjemputan</h3><div class="ga" style="cursor:default">${PICKUP}</div></div>${pays(1)}${noteBox()}${sumList()}</div>${total(0)}</div>`;
 const PG={home,menu,about,order,delivery,pickup};
 
 /* router */
@@ -346,17 +395,67 @@ function draw(anim){
  R.classList.toggle('pinkbg',['order','delivery','pickup'].includes(st.p));
  document.getElementById('cta').style.display=['order','delivery','pickup'].includes(st.p)?'none':'';
  R.querySelectorAll('[data-n]').forEach(b=>b.classList.toggle('on',b.dataset.n===st.p));
+ const nt=document.getElementById('note');if(nt)nt.addEventListener('input',()=>{st.note=nt.value;});
  if(anim){M.classList.remove('pg');void M.offsetWidth;M.classList.add('pg');R.scrollIntoView({behavior:'smooth',block:'start'});}
 }
-function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('s');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('s'),2800);}
-const modal=document.getElementById('modal'),modal2=document.getElementById('modal2');
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('s');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('s'),3200);}
+const modal=document.getElementById('modal'),modal2=document.getElementById('modal2'),modal3=document.getElementById('modal3');
+const closeAll=()=>{modal.classList.remove('s');modal2.classList.remove('s');modal3.classList.remove('s');};
 const bump=k=>{const o=document.getElementById('q'+k);if(o){o.classList.remove('bump');void o.offsetWidth;o.classList.add('bump');}};
 function upd(){document.getElementById('subt').textContent=rp(sub());document.getElementById('cob').textContent='Checkout ('+cnt()+')';}
+
+/* ====== PESANAN: susun data, pop-up pembayaran, kirim ke Sheets & WhatsApp ====== */
+const payName={gopay:'GoPay (QR)',bca:'Virtual Account BCA',cash:'Cash (bayar di tempat)'};
+function buildOrder(){
+ const dl=st.p==='delivery',tot=sub()+(dl?SHIP:0);
+ const who=dl?st.addr:st.id;
+ const rows=ORDER.filter(k=>cart[k]);
+ return {
+  id:'MR'+Date.now().toString().slice(-7),
+  dl,tot,who,
+  mode:dl?'Delivery (Grab)':'Pick Up',
+  alamat:dl?st.addr.a:'The Icon - BSD City',
+  list:rows.map(k=>`- ${P[k].n} x${cart[k]}`).join('\n'),
+  items:rows.map(k=>`${P[k].n} x${cart[k]}`).join(', '),
+  pay:st.pay,note:st.note.trim()
+ };
+}
+function waText(o,sudahBayar){
+ return `Halo Mocharolle, aku mau pesan (ID: ${o.id})\n\n*Pesanan:*\n${o.list}\n\n*${o.mode}*\n${o.dl?`${o.who.n} (${o.who.p})\n${o.who.a}`:`Atas nama: ${o.who.n} (${o.who.p})\nLokasi: The Icon - BSD City`}\n\n*Pembayaran:* ${payName[o.pay]}${sudahBayar?' - sudah dibayar, bukti pembayaran aku lampirkan di chat ini':' - dibayar saat ambil'}\n*Total:* ${rp(o.tot)}${o.note?`\n\n*Catatan:* ${o.note}`:''}`;
+}
+function sendSheet(o){
+ if(!SHEET_URL)return Promise.resolve();
+ return fetch(SHEET_URL,{method:'POST',mode:'no-cors',body:JSON.stringify({
+  id:o.id,mode:o.mode,nama:o.who.n,telp:o.who.p,alamat:o.alamat,items:o.items,
+  bayar:payName[o.pay],total:o.tot,catatan:o.note
+ })}).catch(()=>{});
+}
+function openWA(o,sudahBayar){
+ const url=LINK.wa+'?text='+encodeURIComponent(waText(o,sudahBayar));
+ const w=window.open(url,'_blank');
+ if(!w)location.href=url; /* kalau popup diblokir, buka di tab yang sama */
+}
+const isPlaceholder=v=>!v||/URL_|XXXX/i.test(v);
+function payModal(o){
+ const c=PAY[o.pay];
+ $('m3t').textContent=c.judul;
+ let body=`<div class="oid">ID Pesanan: <b>${o.id}</b></div><div class="lbl">Total yang harus dibayar</div><div class="tot">${rp(o.tot)}</div>`;
+ if(o.pay==='gopay'){
+  body+=isPlaceholder(c.qr)
+   ?`<div class="qr ph2">[ Tempat QR GoPay Mocharolle ]<br>isi di PAY.gopay.qr</div>`
+   :`<div class="qr"><img src="${esc(c.qr)}" alt="QR GoPay Mocharolle"></div>`;
+  body+=`<div class="nm">${esc(c.atasNama)}</div><ol><li>Buka GoPay atau aplikasi e-wallet lain yang mendukung QRIS.</li><li>Scan QR di atas dan masukkan nominal <b>${rp(o.tot)}</b>.</li><li>Simpan bukti pembayaran, lalu tekan tombol di bawah.</li></ol>`;
+ }else{
+  body+=`<div class="lbl" style="margin-top:12px">${esc(c.bank)}</div><div class="va"><b id="vano">${esc(c.va)}</b><button type="button" data-act="copy">Salin</button></div><div class="nm">${esc(c.atasNama)}</div><ol><li>Buka m-banking atau ATM, pilih menu Virtual Account.</li><li>Masukkan nomor di atas dan bayar sebesar <b>${rp(o.tot)}</b>.</li><li>Simpan bukti pembayaran, lalu tekan tombol di bawah.</li></ol>`;
+ }
+ body+=`<div class="ac"><button type="button" class="bt dk" data-act="paid" id="paidb">Saya Sudah Bayar, Kirim ke WhatsApp</button><button type="button" class="bt" data-act="close">Kembali</button></div>`;
+ $('m3b').innerHTML=body;
+ modal3.classList.add('s');
+}
 
 R.addEventListener('click',e=>{
  const g=e.target.closest('[data-go]');
  const a=e.target.closest('[data-act]');
- if(a&&(!g||a.contains(g)||g.contains(a)&&a!==g)){ /* tombol aksi menang */ }
  if(a){const d=a.dataset;
   switch(d.act){
    case'q':{cart[d.k]=Math.max(0,cart[d.k]+ +d.d);document.getElementById('q'+d.k).textContent=cart[d.k];bump(d.k);upd();break}
@@ -370,26 +469,43 @@ R.addEventListener('click',e=>{
    case'sl':{const s=document.getElementById('sl');s.scrollBy({left:+d.d*320,behavior:'smooth'});break}
    case'addr':{const x=st.addr||{};$('fn').value=x.n||'';$('fp').value=x.p||'';$('fa').value=x.a||'';modal.classList.add('s');setTimeout(()=>$('fn').focus(),50);break}
    case'ident':{const x=st.id||{};$('in2n').value=x.n||'';$('in2p').value=x.p||'';modal2.classList.add('s');setTimeout(()=>$('in2n').focus(),50);break}
-   case'close':modal.classList.remove('s');modal2.classList.remove('s');break;
+   case'close':closeAll();break;
+   case'copy':{
+    const v=PAY.bca.va.replace(/\s/g,'');
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(()=>toast('Nomor VA disalin'),()=>toast('Salin manual: '+PAY.bca.va));}
+    else toast('Salin manual: '+PAY.bca.va);
+    break}
    case'bayar':{
     if(!cnt())return toast('Keranjang masih kosong');
     if(st.p==='delivery'&&!st.addr)return toast('Isi alamat pengiriman dulu ya');
     if(st.p==='delivery'&&!st.ship)return toast('Pilih layanan pengiriman dulu ya');
     if(st.p==='pickup'&&!st.id)return toast('Isi nama dan nomor telepon dulu ya');
     if(!st.pay)return toast('Pilih metode pembayaran dulu ya');
-    const dl=st.p==='delivery',tot=sub()+(dl?SHIP:0);
-    const t=`Halo Mocharolle, aku mau pesan:\n${ORDER.filter(k=>cart[k]).map(k=>`- ${P[k].n} x${cart[k]}`).join('\n')}\n\n${dl?'Delivery (Grab) ke:\n'+st.addr.n+' ('+st.addr.p+')\n'+st.addr.a:'Pick Up di The Icon - BSD City\nAtas nama: '+st.id.n+' ('+st.id.p+')'}\nPembayaran: ${st.pay.toUpperCase()}\nTotal: ${rp(tot)}`;
-    toast('Pesanan dikirim lewat WhatsApp ✨');window.open(LINK.wa+'?text='+encodeURIComponent(t),'_blank');break}
+    st.cur=buildOrder();
+    if(st.pay==='cash'){ /* cash: langsung ke WhatsApp tanpa pop-up QR/VA */
+     const o=st.cur;sendSheet(o);openWA(o,false);toast('Tekan Kirim di WhatsApp untuk menyelesaikan pesanan ✨');
+    }else payModal(st.cur);
+    break}
+   case'paid':{
+    const o=st.cur;if(!o)return;
+    a.disabled=true;
+    /* buka WhatsApp langsung dari klik user (agar tidak diblokir browser), catat ke Sheets di latar belakang */
+    sendSheet(o);
+    openWA(o,true);
+    closeAll();
+    toast('Pesanan tercatat. Tekan Kirim di WhatsApp lalu lampirkan bukti bayar ✨');
+    break}
   }
   return;
  }
  if(g){go(g.dataset.go,g.dataset.a);}
 });
-R.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.cd[data-go]'))go(e.target.dataset.go,e.target.dataset.a);if(e.key==='Escape'){modal.classList.remove('s');modal2.classList.remove('s');}});
+R.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.cd[data-go]'))go(e.target.dataset.go,e.target.dataset.a);if(e.key==='Escape')closeAll();});
 document.getElementById('af').addEventListener('submit',e=>{e.preventDefault();st.addr={n:$('fn').value.trim(),p:$('fp').value.trim(),a:$('fa').value.trim()};modal.classList.remove('s');draw();toast('Alamat tersimpan');});
 document.getElementById('af2').addEventListener('submit',e=>{e.preventDefault();st.id={n:$('in2n').value.trim(),p:$('in2p').value.trim()};modal2.classList.remove('s');draw();toast('Identitas tersimpan');});
 modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('s');});
 modal2.addEventListener('click',e=>{if(e.target===modal2)modal2.classList.remove('s');});
+modal3.addEventListener('click',e=>{if(e.target===modal3)modal3.classList.remove('s');});
 draw();
 })();
 </script>
