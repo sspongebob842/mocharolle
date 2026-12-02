@@ -117,6 +117,7 @@
 #mr .pn>h3{font-family:'DM Sans',sans-serif;font-size:16px;font-weight:400;color:var(--br);margin-bottom:16px}
 #mr .it{display:grid;grid-template-columns:100px 1fr auto;gap:20px;align-items:center;padding:16px 0}
 #mr .it img{width:100px;height:80px;object-fit:contain}
+#mr .it.s3{grid-template-columns:100px 1fr auto}
 #mr .it b{display:block;font-size:17px}
 #mr .it .p{font-weight:700;margin-top:4px}
 #mr .qt{display:flex;align-items:center;gap:10px}
@@ -193,13 +194,21 @@
 #mr .nv{flex-wrap:wrap;padding:16px 12px 0}#mr .nb{padding:6px 10px}#mr .nb button{padding:8px 12px;font-size:13px}
 #mr .hero{grid-template-columns:1fr}#mr .hero .l,#mr .hero .r{max-width:none;text-align:center;justify-self:center}#mr .hero img{max-width:220px;margin:0 auto}#mr .hero .l{order:2}#mr .hero .r{order:3}#mr .hero div:has(.bt){text-align:center}
 #mr .ft3{grid-template-columns:1fr;border-radius:40px}
-#mr .tp,#mr .ab{grid-template-columns:repeat(2,1fr)}
+#mr .tp,#mr .ab{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:20px 10px 28px}
+#mr .tp img,#mr .ab img{max-height:96px}
+#mr .tp .tl img{transform:rotate(-40deg) scale(.95)}
+#mr .tp button:hover img{transform:scale(1.04)}
+#mr .ab button:hover{transform:none}
 #mr .dt{grid-template-columns:1fr;gap:28px}#mr .dt .hd{gap:20px}
 #mr .dt .im{max-width:240px;margin:0 auto}
 #mr .g3{grid-template-columns:1fr;gap:20px}
 #mr .bi{grid-template-columns:1fr;gap:28px;padding:36px 24px}#mr .bi img{width:100%;height:auto;aspect-ratio:400/347}
 #mr .tg{grid-template-columns:1fr}#mr .tg>div{gap:16px}#mr .ph{max-width:260px;margin:0 auto;order:-1}
-#mr .od,#mr .ck{grid-template-columns:1fr}#mr .sm{position:static}
+#mr .od,#mr .ck{grid-template-columns:minmax(0,1fr);padding-left:14px;padding-right:14px}#mr .sm{position:static}
+#mr .pn,#mr .sm{min-width:0;padding:20px 16px}
+#mr .ops .op{flex:1 1 100%;max-width:none;min-width:0;padding:14px 16px}
+#mr .it.s3{grid-template-columns:64px 1fr auto;gap:12px}#mr .it.s3 img{width:64px;height:56px}
+#mr .sw{padding:28px 14px 0;font-size:17px}#mr .sw button{font-size:15px}
 #mr .it{grid-template-columns:70px 1fr}#mr .it img{width:70px}#mr .it .qt,#mr .it .p2{grid-column:1/-1;justify-self:end}
 #mr .fg{grid-template-columns:1fr 1fr}#mr .fg>div:first-child{grid-column:1/-1}
 #mr .ar{display:none}
@@ -370,7 +379,7 @@ const about=()=>`<div class="ab">${ORDER.map(x=>`<button data-go="menu" data-a="
 const order=()=>`<div class="od"><div class="pn" style="padding:8px 28px">${ORDER.map(k=>`<div class="it"><img src="${IMG[k].d}" alt="${P[k].n}"><div><b>${P[k].n}</b>${P[k].t}<div class="p">${rp(PRICE)}</div></div><div class="qt p2"><button class="tr" data-act="del" data-k="${k}" aria-label="Hapus">${ic('tr')}</button><button data-act="q" data-k="${k}" data-d="-1" aria-label="Kurangi">−</button><output id="q${k}">${cart[k]}</output><button data-act="q" data-k="${k}" data-d="1" aria-label="Tambah">+</button></div></div>`).join('')}</div>
 <div><div class="md"><button data-act="mode" data-m="pickup" class="${st.mode==='pickup'?'on':''}">${ic('pu')}Pick Up</button><button data-act="mode" data-m="delivery" class="${st.mode==='delivery'?'on':''}">${ic('dl')}Delivery</button></div>
 <div class="sm" style="margin-top:36px"><div class="rw"><span>Subtotal</span><b id="subt">${rp(sub())}</b></div><button class="bt" data-act="co" id="cob">Checkout (${cnt()})</button></div></div></div>`;
-const sumList=()=>`<div class="pn"><h3>Ringkasan Pesanan</h3>${ORDER.filter(k=>cart[k]).map(k=>`<div class="it" style="grid-template-columns:100px 1fr auto"><img src="${IMG[k].d}" alt="${P[k].n}"><div><b>${P[k].n}</b>${P[k].t}<div class="p">${cart[k]} Pcs</div></div><b>${rp(cart[k]*PRICE)}</b></div>`).join('')||'<p>Belum ada pesanan. Pilih menu dulu di halaman Yuk, Pesan.</p>'}</div>`;
+const sumList=()=>`<div class="pn"><h3>Ringkasan Pesanan</h3>${ORDER.filter(k=>cart[k]).map(k=>`<div class="it s3"><img src="${IMG[k].d}" alt="${P[k].n}"><div><b>${P[k].n}</b>${P[k].t}<div class="p">${cart[k]} Pcs</div></div><b>${rp(cart[k]*PRICE)}</b></div>`).join('')||'<p>Belum ada pesanan. Pilih menu dulu di halaman Yuk, Pesan.</p>'}</div>`;
 const noteBox=()=>`<div class="pn"><h3>Catatan untuk Mocharolle (opsional)</h3><textarea class="nt" id="note" placeholder="Contoh: tanpa lilin, diambil jam 4 sore, titip ucapan ulang tahun">${esc(st.note)}</textarea></div>`;
 const pays=(cash)=>`<div class="pn"><h3>Metode Pembayaran</h3><div class="ops"><button class="op ${st.pay==='gopay'?'on':''}" data-act="pay" data-v="gopay"><i></i><img class="pl" src="${IMG.gopay}" alt="Logo GoPay"><span>GOPAY</span></button><button class="op ${st.pay==='bca'?'on':''}" data-act="pay" data-v="bca"><i></i><img class="pl" src="${IMG.bca}" alt="Logo BCA"><span>Virtual Account</span></button>${cash?`<button class="op ${st.pay==='cash'?'on':''}" data-act="pay" data-v="cash"><i></i>${ic('cash')}<span>CASH</span></button>`:''}</div></div>`;
 const total=(d)=>`<div class="sm"><div class="rw"><span>Subtotal</span><b>${rp(sub())}</b></div>${d?`<div class="rw"><span>Biaya Pengantaran</span><b>${rp(SHIP)}</b></div>`:''}<div class="rw t"><span>Total</span><span>${rp(sub()+(d?SHIP:0))}</span></div><button class="bt" data-act="bayar">Bayar Pesanan</button></div>`;
